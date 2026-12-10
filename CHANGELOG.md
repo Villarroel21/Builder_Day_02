@@ -11,3 +11,6 @@
 
 ## V0.1.3
 - Lista explícita de almaceneros, RLS y consulta individual por token.
+
+## V0.1.4
+- Avisos privados de Realtime y pruebas de Auth, RLS, saldo y concurrencia.
