@@ -1,0 +1,1 @@
+-- El script Cloud crea fixtures ficticios identificables por ejecución.
