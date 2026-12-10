@@ -1,0 +1,10 @@
+project_id = "fiado-digital"
+
+[auth]
+site_url = "http://localhost:3000"
+additional_redirect_urls = ["http://localhost:3001", "http://localhost:3002"]
+enable_signup = false
+enable_anonymous_sign_ins = false
+
+[db.seed]
+enabled = false
