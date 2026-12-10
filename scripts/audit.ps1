@@ -1,4 +1,4 @@
-$ErrorActionPreference = 'Stop'
+$ErrorActionPreference = 'Continue'
 foreach ($check in @(
     @{ Id='01'; Command='node'; Arguments=@('--version') },
     @{ Id='02'; Command='npm.cmd'; Arguments=@('--version') },

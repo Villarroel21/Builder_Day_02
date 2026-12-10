@@ -14,3 +14,8 @@
 
 ## V0.1.4
 - Avisos privados de Realtime y pruebas de Auth, RLS, saldo y concurrencia.
+
+## V0.1.5 — preparación local, validación Cloud bloqueada
+- Documentación y matriz de 26 pruebas con evidencias reales.
+- Verificación auxiliar SQL local y revisión de secretos.
+- GitHub y Supabase pendientes de autenticación del propietario.

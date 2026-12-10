@@ -9,4 +9,3 @@ Realtime usa avisos privados para el almacenero con un identificador opaco de mo
 Quedan pendientes de Fase 1 la comprobación de Auth, RLS, aislamiento, concurrencia y Realtime en el proyecto dedicado. Antes de incorporar datos reales, la siguiente implementación deberá definir rotación y revocación operativa de tokens, límites de consulta, paginación del historial y reconciliación del saldo. El cierre global de sesión invalida la renovación. Los JWT emitidos conservan su vigencia hasta expirar.
 
 Git excluye archivos de entorno, claves y metadatos del enlace. El repositorio es público. Mantén contraseñas, tokens de clientes y claves privilegiadas en almacenamiento local excluido o un gestor de secretos. La clave publicable puede operar con RLS y el script rechaza claves privilegiadas.
-
