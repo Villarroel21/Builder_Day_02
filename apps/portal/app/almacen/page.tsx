@@ -6,8 +6,6 @@ import { CodigoQR, Confeti, GrillaLogros, IndicadorRealtime, Logo, Toast, ValorA
 import { NOMBRE_ALMACEN, enlaceCliente, mensajeError, supabaseNavegador } from '@fiado/supabase'
 import { formatoCLP, formatoFechaHora, iniciales, logrosAlmacenero, nivelGestion, parsearMonto, uuid } from '@fiado/utils'
 
-const DEMO_EMAIL = process.env.NEXT_PUBLIC_DEMO_EMAIL ?? ''
-const DEMO_PASSWORD = process.env.NEXT_PUBLIC_DEMO_PASSWORD ?? ''
 
 export default function Almacen() {
   const [sesion, setSesion] = useState<'cargando' | 'fuera' | 'dentro'>('cargando')
@@ -26,8 +24,16 @@ function Login() {
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
   const [cargando, setCargando] = useState(false)
+  async function entrarDemo() {
+    setCargando(true); setError('')
+    const r = await fetch('/api/demo', { method: 'POST' })
+    const s = r.ok ? await r.json() as { access_token: string; refresh_token: string } : null
+    const { error: err } = s ? await supabaseNavegador().auth.setSession(s) : { error: new Error('demo') }
+    if (err) setError('No se pudo abrir la demo. Inténtalo de nuevo.')
+    setCargando(false)
+  }
   useEffect(() => {
-    if (new URLSearchParams(window.location.search).get('demo') && DEMO_EMAIL) { setEmail(DEMO_EMAIL); setPassword(DEMO_PASSWORD) }
+    if (new URLSearchParams(window.location.search).get('demo')) void entrarDemo()
   }, [])
   async function entrar(e: React.FormEvent) {
     e.preventDefault(); setCargando(true); setError('')
@@ -45,11 +51,9 @@ function Login() {
           <input id="pass" className="input" type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} /></div>
         {error && <p className="alerta alerta-error" role="alert">{error}</p>}
         <button className="btn btn-primario btn-bloque" disabled={cargando}>{cargando ? 'Entrando…' : 'Entrar'}</button>
-        {DEMO_EMAIL && (
-          <button type="button" className="btn btn-dorado btn-bloque" onClick={() => { setEmail(DEMO_EMAIL); setPassword(DEMO_PASSWORD) }}>
-            Usar cuenta demo (datos ficticios)
-          </button>
-        )}
+        <button type="button" className="btn btn-dorado btn-bloque" disabled={cargando} onClick={() => void entrarDemo()}>
+          Usar cuenta demo (datos ficticios)
+        </button>
       </form>
     </main>
   )
