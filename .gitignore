@@ -9,3 +9,6 @@ supabase/.branches/
 .npmrc
 *.pem
 *.key
+.vercel
+.next/
+*.tsbuildinfo

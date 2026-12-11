@@ -13,7 +13,7 @@ export function ConsultaCodigo({ urlCliente }: { urlCliente: string }) {
         e.preventDefault()
         const normal = normalizarCodigo(codigo)
         if (!normal) { setError('El código tiene 12 letras o números, por ejemplo ABCD-EFGH-2345.'); return }
-        window.location.href = `${urlCliente}/cuenta#${normal}`
+        window.location.href = `${urlCliente}/${normal}`
       }}
     >
       <label htmlFor="codigo" className="sr-only">Código personal</label>

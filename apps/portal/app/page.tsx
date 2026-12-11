@@ -17,7 +17,7 @@ export default function Inicio() {
         <div className="contenedor barra-interior">
           <a href="/" className="marca"><Logo size={38} /> Fiado Digital</a>
           <nav className="fila-flex" aria-label="Accesos">
-            <a className="btn btn-fantasma btn-chico" href={URLS.cliente}>Soy cliente</a>
+            <a className="btn btn-fantasma btn-chico" href="#consulta">Soy cliente</a>
             <a className="btn btn-primario btn-chico" href={URLS.almacenero}>Soy almacenero</a>
           </nav>
         </div>
@@ -34,7 +34,7 @@ export default function Inicio() {
             </p>
             <div className="fila-flex">
               <a className="btn btn-primario" href={URLS.almacenero}><Store size={20} /> Entrar como almacenero</a>
-              <a className="btn btn-dorado" href={URLS.cliente}><QrCode size={20} /> Ver mi cuenta</a>
+              <a className="btn btn-dorado" href="#consulta"><QrCode size={20} /> Ver mi cuenta</a>
             </div>
           </div>
           <div className={`${styles.mock} entrar`} aria-hidden="true">
@@ -116,12 +116,12 @@ export default function Inicio() {
               <span className={styles.etiqueta}><Trophy size={16} /> Demo Builder Day</span>
               <h2 className={styles.h2}>Pruébalo ahora con datos ficticios</h2>
               <p>Abre el almacén demo en un dispositivo y la cuenta de un cliente en otro. Registra un abono y mira cómo cambia el saldo al instante.</p>
-              <a className="btn btn-dorado" href={`${URLS.almacenero}/login?demo=1`}>Entrar al almacén demo <ArrowRight size={18} /></a>
+              <a className="btn btn-dorado" href={`${URLS.almacenero}?demo=1`}>Entrar al almacén demo <ArrowRight size={18} /></a>
             </div>
             <ul className={styles.demoLista}>
               {DEMO_CODIGOS.map((d) => (
                 <li key={d.codigo}>
-                  <a href={`${URLS.cliente}/cuenta#${d.codigo}`}>
+                  <a href={`${URLS.cliente}/${d.codigo}`}>
                     <b>{d.nombre}</b><span className="codigo-mono">{d.codigo}</span><ArrowRight size={18} />
                   </a>
                 </li>

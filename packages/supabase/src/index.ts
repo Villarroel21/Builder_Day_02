@@ -5,16 +5,23 @@ export const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL ?? ''
 export const SUPABASE_KEY =
   process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || ''
 
+// Despliegue unificado: las rutas relativas funcionan en local y en Vercel sin localhost.
 export const URLS = {
-  portal: (process.env.NEXT_PUBLIC_PORTAL_URL ?? 'http://localhost:3000').replace(/\/$/, ''),
-  almacenero: (process.env.NEXT_PUBLIC_ALMACENERO_URL ?? 'http://localhost:3001').replace(/\/$/, ''),
-  cliente: (process.env.NEXT_PUBLIC_CLIENTE_URL ?? 'http://localhost:3002').replace(/\/$/, ''),
+  portal: '',
+  almacenero: '/almacen',
+  cliente: '/saldo',
+}
+
+/** URL absoluta del enlace personal (para QR y WhatsApp), calculada en el navegador. */
+export function origen(): string {
+  if (typeof window !== 'undefined') return window.location.origin
+  return (process.env.NEXT_PUBLIC_PORTAL_URL ?? '').replace(/\/$/, '')
 }
 
 export const NOMBRE_ALMACEN = process.env.NEXT_PUBLIC_ALMACEN_NOMBRE || 'Almacén Doña Rosa'
 
 /** Enlace personal del cliente. El código va en el fragmento (#), que el navegador no envía al servidor. */
-export const enlaceCliente = (codigo: string) => `${URLS.cliente}/cuenta#${codigo}`
+export const enlaceCliente = (codigo: string) => `${origen()}/saldo/${codigo}`
 
 let navegador: SupabaseClient | undefined
 let invitado: SupabaseClient | undefined
