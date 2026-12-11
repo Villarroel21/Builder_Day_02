@@ -1,21 +1,31 @@
 {
-    "name":  "fiado-digital",
-    "version":  "0.1.0",
-    "private":  true,
-    "workspaces":  [
-                       "apps/*",
-                       "packages/*"
-                   ],
-    "engines":  {
-                    "node":  "\u003e=24"
-                },
-    "scripts":  {
-                    "infra:local":  "powershell -NoProfile -File scripts/audit.ps1",
-                    "infra:cloud":  "node --env-file-if-exists=.env.local scripts/cloud.mjs",
-                    "infra:secrets":  "node scripts/check-secrets.mjs"
-                },
-    "devDependencies":  {
-                            "supabase":  "3.6.0",
-                            "@supabase/supabase-js":  "2.120.0"
-                        }
+  "name": "fiado-digital",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n portal,almacen,cliente -c green,yellow,blue \"npm run dev -w @fiado/app-portal\" \"npm run dev -w @fiado/app-almacenero\" \"npm run dev -w @fiado/app-cliente\"",
+    "build": "npm run build -w @fiado/app-portal && npm run build -w @fiado/app-almacenero && npm run build -w @fiado/app-cliente",
+    "start": "concurrently -k -n portal,almacen,cliente \"npm run start -w @fiado/app-portal\" \"npm run start -w @fiado/app-almacenero\" \"npm run start -w @fiado/app-cliente\"",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "icons": "node scripts/generar-iconos.mjs",
+    "seed": "node --env-file-if-exists=.env.local scripts/seed.mjs",
+    "test:e2e": "playwright test",
+    "infra:local": "powershell -NoProfile -File scripts/audit.ps1",
+    "infra:cloud": "node --env-file-if-exists=.env.local scripts/cloud.mjs",
+    "infra:secrets": "node scripts/check-secrets.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "@supabase/supabase-js": "2.120.0",
+    "concurrently": "^10.1.0",
+    "sharp": "^0.35.6",
+    "supabase": "3.6.0"
+  }
 }

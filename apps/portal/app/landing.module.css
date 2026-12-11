@@ -1,0 +1,43 @@
+.hero { display: grid; gap: 40px; padding-top: 48px; padding-bottom: 48px; align-items: center; }
+@media (min-width: 900px) { .hero { grid-template-columns: 1.2fr 1fr; padding-top: 80px; padding-bottom: 80px; } }
+.heroTexto { display: grid; gap: 22px; }
+.etiqueta { display: inline-flex; align-items: center; gap: 6px; width: fit-content; padding: 6px 12px; border-radius: 999px; background: var(--verde-claro); color: var(--verde); font-weight: 800; font-size: .85rem; }
+.titulo { font-size: clamp(2.4rem, 8vw, 4.2rem); color: var(--verde-oscuro); font-weight: 800; }
+.titulo span { background: linear-gradient(transparent 62%, var(--dorado) 62%); }
+.bajada { font-size: 1.15rem; color: var(--tinta-suave); max-width: 34ch; }
+.mock { display: grid; justify-items: center; }
+.telefono { width: min(320px, 100%); background: var(--blanco); border-radius: 34px; padding: 26px 20px; box-shadow: var(--sombra-alta); border: 8px solid var(--tinta); display: grid; gap: 12px; transform: rotate(2deg); position: relative; }
+.mockSaludo { font-weight: 800; font-size: 1.2rem; font-family: var(--fuente-display); }
+.mockAlmacen { color: var(--tinta-suave); font-size: .85rem; margin-top: -10px; }
+.mockSaldo { background: linear-gradient(135deg, var(--verde), var(--verde-oscuro)); color: #fff; border-radius: 18px; padding: 16px; display: grid; gap: 6px; }
+.mockSaldo strong { font-size: 2.2rem; font-family: var(--fuente-display); }
+.mockSaldo small { opacity: .85; font-weight: 600; }
+.mockMov { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px dashed var(--linea); font-weight: 600; }
+.mockVivo { position: absolute; top: -16px; right: -10px; }
+.seccion { padding-top: 28px; padding-bottom: 28px; }
+.problema { display: grid; gap: 16px; }
+@media (min-width: 760px) { .problema { grid-template-columns: 1fr 1fr; } }
+.problema h2 { margin: 12px 0 6px; font-size: 1.4rem; }
+.h2 { font-size: clamp(1.6rem, 5vw, 2.2rem); color: var(--verde-oscuro); margin-bottom: 18px; }
+.h3 { display: flex; gap: 8px; align-items: center; font-size: 1.25rem; color: var(--verde-oscuro); margin-bottom: 10px; }
+.pasos { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+.pasos li { background: var(--blanco); border-radius: var(--radio); padding: 20px; box-shadow: var(--sombra); position: relative; display: grid; gap: 8px; color: var(--verde); }
+.pasos li span { position: absolute; top: 14px; right: 16px; font-family: var(--fuente-display); font-weight: 800; font-size: 2rem; color: var(--dorado); }
+.pasos b { color: var(--tinta); font-size: 1.05rem; }
+.pasos p { color: var(--tinta-suave); font-size: .95rem; }
+.beneficios { display: grid; gap: 16px; }
+@media (min-width: 760px) { .beneficios { grid-template-columns: 1fr 1fr; } }
+.beneficios ul { margin: 0; padding-left: 20px; display: grid; gap: 8px; }
+.consulta { display: grid; gap: 18px; }
+@media (min-width: 760px) { .consulta { grid-template-columns: 1fr 1fr; align-items: center; } }
+.demo { background: var(--verde-oscuro); color: #fff; border-radius: 28px; padding: 28px; display: grid; gap: 24px; }
+@media (min-width: 860px) { .demo { grid-template-columns: 1.2fr 1fr; padding: 40px; align-items: center; } }
+.demo .h2 { color: #fff; }
+.demo p { opacity: .9; margin-bottom: 18px; }
+.demoLista { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.demoLista a { display: flex; align-items: center; gap: 12px; justify-content: space-between; padding: 14px 16px; border-radius: 16px; background: rgba(255,255,255,.1); text-decoration: none; border: 1px solid rgba(255,255,255,.2); flex-wrap: wrap; }
+.demoLista a:hover { background: rgba(255,255,255,.18); }
+.demoLista .codigo-mono { color: var(--dorado); font-size: .95rem; }
+.tech { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.tech span { display: inline-flex; gap: 8px; align-items: center; padding: 10px 16px; border-radius: 999px; background: var(--blanco); font-weight: 700; color: var(--verde); box-shadow: var(--sombra); }
+.pie { padding: 32px 0 48px; text-align: center; display: grid; gap: 6px; font-size: .9rem; }

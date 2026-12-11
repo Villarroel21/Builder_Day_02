@@ -1,0 +1,10 @@
+{
+  "name": "@fiado/ui",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "src/index.tsx",
+  "types": "src/index.tsx",
+  "exports": { ".": "./src/index.tsx", "./Logo": "./src/Logo.tsx", "./styles.css": "./src/styles.css" },
+  "dependencies": { "lucide-react": "^1.89.0", "qrcode": "^1.5.4" }
+}
