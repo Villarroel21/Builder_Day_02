@@ -12,3 +12,7 @@ supabase/.branches/
 .vercel
 .next/
 *.tsbuildinfo
+
+.vercel
+.env*
+!.env.example
