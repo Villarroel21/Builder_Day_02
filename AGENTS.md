@@ -1,6 +1,6 @@
 # Fiado Digital
 
-Trabaja exclusivamente dentro de D:\Dev\projects\fiado-digital y con el remoto https://github.com/Villarroel21/Builder_Day_02.git. Preserva archivos, información, historial y procesos existentes. Comprueba el estado del repositorio antes de editar. Nunca uses git push --force ni elimines información.
+Trabaja exclusivamente dentro de D:\Dev\projects\fiado-digital y con el remoto https://github.com/Villarroel21/Fiado-Digital-BuilderDay.git (respaldo histórico: Builder_Day_02). Preserva archivos, información, historial y procesos existentes. Comprueba el estado del repositorio antes de editar. Nunca uses git push --force ni elimines información.
 
 ## Alcance de Fase 1
 

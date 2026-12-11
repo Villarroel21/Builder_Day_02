@@ -15,7 +15,7 @@ foreach ($check in @(
     $state = if ($LASTEXITCODE -eq 0) { 'APROBADO' } else { 'BLOQUEADO' }
     "INF-$($check.Id) $state"
 }
-$repo = 'Villarroel21/Builder_Day_02'
+$repo = 'Villarroel21/Fiado-Digital-BuilderDay'
 $permission = gh repo view $repo --json viewerPermission --jq .viewerPermission 2>$null
 if ($permission -in @('ADMIN','MAINTAIN','WRITE')) { 'INF-06 APROBADO' }
 else { 'INF-06 BLOQUEADO permiso de escritura sin confirmar' }
